@@ -275,3 +275,9 @@ Native elements are intentionally rejected.
 ```
 
 Use normal Svelte `class` behavior for native elements.
+
+## See also
+
+- Core guides: [Syntax](/docs/syntax), [ClassValue](/docs/class-value), [Prop aliases](/docs/prop-aliases), [Spread forwarding](/docs/spread-forwarding), and [SSR](/docs/ssr)
+- Tooling & architecture: [ESLint](/docs/eslint), [Design notes](/docs/design-notes), and [Limits](/docs/limits)
+- Interactive proofs: browse all [live examples](/examples), including [Explicit Literal](/examples/explicit-literal), [Dynamic ClassValue](/examples/dynamic-class-value), and [SSR Literal](/examples/ssr-literal)

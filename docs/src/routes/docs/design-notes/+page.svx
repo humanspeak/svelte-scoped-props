@@ -199,3 +199,13 @@ prop, so it could preserve the selector directly without the fake snippet.
 The current bet is that explicit usage-site syntax is the best testable compromise:
 small enough to ship as an ecosystem package, clear enough to discuss with the team,
 and honest about the places where native compiler support would do a better job.
+
+In production, `@humanspeak/svelte-motion` uses `svelte-scoped-props` so parent-scoped
+Svelte classes work cleanly on `motion.*` wrapper components — see
+[Scoped Motion Classes in Svelte Motion](https://motion.svelte.page/docs/scoped-motion-classes).
+
+## See also
+
+- Guides: [Get started](/docs), [Syntax](/docs/syntax), [ClassValue](/docs/class-value), [Prop aliases](/docs/prop-aliases), [Spread forwarding](/docs/spread-forwarding), and [SSR](/docs/ssr)
+- Reference: [API Reference](/docs/api-reference), [ESLint](/docs/eslint), and [Limits](/docs/limits)
+- Live boundary proofs: [Plain Class Boundary](/examples/plain-class-boundary), [Non-ClassValue Class Prop](/examples/non-class-value-class-prop), and [Compound Selectors](/examples/compound-selector)

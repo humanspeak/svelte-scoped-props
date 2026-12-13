@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 "Toggling a conditionally-added class gates a compound rule (.page-rows.paged) on the same child element. The synthesized marker also keeps a descendant-combinator rule alive, so neither survives Svelte's unused-CSS pruning by accident.",
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'scoped:class' },
                 { k: 'selector', v: 'compound' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <CompoundSelector />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read <a
+                    href="/docs/limits#selector-support"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Selector support in Limits</a
+                >
+                and
+                <a
+                    href="/docs/design-notes"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Design notes</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

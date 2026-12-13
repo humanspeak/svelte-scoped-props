@@ -120,3 +120,8 @@ name, so the selector is not reported as unused just because the class is handed
 child component prop.
 
 The marker does not render.
+
+## See also
+
+- Guides: [Get started](/docs), [Syntax](/docs/syntax), [API Reference](/docs/api-reference), and [Limits](/docs/limits)
+- Live example: [Compound Selectors](/examples/compound-selector) — inspect how the marker snippet preserves scoped selectors

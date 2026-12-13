@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'The smallest useful proof: a native element and a child component both use the same parent-owned class, but the child only gets the parent hash through `scoped:class`.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'scoped:class' },
                 { k: 'value', v: 'string literal' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <ExplicitLiteral />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read <a
+                    href="/docs"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Get started</a
+                >
+                and the
+                <a
+                    href="/docs/syntax"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Syntax guide</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

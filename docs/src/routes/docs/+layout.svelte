@@ -6,6 +6,7 @@
     import {
         HeaderV2,
         FooterV2,
+        PagerV2,
         SidebarV2,
         TableOfContentsV2,
         DocSlugStrip,
@@ -35,6 +36,13 @@
 
         return path.replace('/docs/', '')
     })
+
+    const docPagerItems = docsSections
+        .flatMap((section) => section.items)
+        .map((item) => ({
+            href: item.href,
+            label: item.title
+        }))
 
     let contentElement: HTMLElement | undefined = $state(undefined)
     let headings: TocHeading[] = $state([])
@@ -187,19 +195,29 @@
 
         <!-- Main content area -->
         <main class="min-w-0 flex-1">
-            <div class="flex min-w-0">
-                <!-- Content -->
-                <article
-                    bind:this={contentElement}
-                    use:enhanceCodeBlocks
-                    class="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8"
-                >
-                    <div
-                        class="prose-v2 prose max-w-none text-text-primary prose-slate dark:prose-invert prose-headings:scroll-mt-20"
+            <div class="flex min-h-full min-w-0">
+                <!-- Content column -->
+                <div class="flex min-w-0 flex-1 flex-col">
+                    <article
+                        bind:this={contentElement}
+                        use:enhanceCodeBlocks
+                        class="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8"
                     >
-                        {@render children()}
+                        <div
+                            class="prose-v2 prose max-w-none text-text-primary prose-slate dark:prose-invert prose-headings:scroll-mt-20"
+                        >
+                            {@render children()}
+                        </div>
+                    </article>
+                    <div class="brut-tokens not-prose">
+                        <PagerV2
+                            items={docPagerItems}
+                            counterLabel="doc"
+                            ariaLabel="Documentation pagination"
+                            wrap={false}
+                        />
                     </div>
-                </article>
+                </div>
 
                 <!-- Right sidebar - Table of Contents -->
                 <aside

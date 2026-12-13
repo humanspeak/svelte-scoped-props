@@ -54,3 +54,8 @@ When a child prop is class-like, type it as `ClassValue`.
 
 That `Props` shape is a child component contract. The preprocessor does not inspect
 the child's TypeScript types.
+
+## See also
+
+- Guides: [Syntax](/docs/syntax), [Prop aliases](/docs/prop-aliases), [SSR](/docs/ssr), and [API Reference](/docs/api-reference)
+- Live examples: [Dynamic ClassValue](/examples/dynamic-class-value), [ClassValue Alias](/examples/class-value-alias), and [Compound Selectors](/examples/compound-selector)

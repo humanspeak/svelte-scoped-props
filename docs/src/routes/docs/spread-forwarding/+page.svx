@@ -49,3 +49,8 @@ There is no object-spread equivalent of `scoped:class`.
 ```
 
 Scope before spread. Once transformed, the prop can be forwarded normally.
+
+## See also
+
+- Guides: [Syntax](/docs/syntax), [Prop aliases](/docs/prop-aliases), [Limits](/docs/limits), and [Design notes](/docs/design-notes)
+- Live example: [Spread Forwarding](/examples/spread-forwarding) — trace parent → middle → grandchild forwarding live

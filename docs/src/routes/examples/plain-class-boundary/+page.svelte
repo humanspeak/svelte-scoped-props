@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'Plain `class` on a component is still just a prop. This example keeps the failure visible so the package does not pretend Svelte can infer intent from a normal prop name.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'class' },
                 { k: 'value', v: 'string literal' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <PlainClassBoundary />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a
+                    href="/docs/design-notes"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Design notes</a
+                >
+                and
+                <a
+                    href="/docs/limits"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Limits guide</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

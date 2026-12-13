@@ -60,3 +60,8 @@ Do not combine `scoped:class` and `class` on the same component.
 ```
 
 The transform rejects this because it would be unclear which value should win.
+
+## See also
+
+- Guides: [ClassValue](/docs/class-value), [Prop aliases](/docs/prop-aliases), [Spread forwarding](/docs/spread-forwarding), [SSR](/docs/ssr), [API Reference](/docs/api-reference), and [Limits](/docs/limits)
+- Live examples: [Explicit Literal](/examples/explicit-literal), [Plain Class Boundary](/examples/plain-class-boundary), and [Non-ClassValue Class Prop](/examples/non-class-value-class-prop)

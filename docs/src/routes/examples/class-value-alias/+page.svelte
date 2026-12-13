@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'The child still owns its prop contract. The parent says which prop carries scoped classes by using `scoped:internalClass`, so the compiler does not have to know the child type graph.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'scoped:internalClass' },
                 { k: 'value', v: 'ClassValue' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <ClassValueAlias />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a
+                    href="/docs/prop-aliases"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Prop aliases guide</a
+                >
+                and
+                <a
+                    href="/docs/class-value"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >ClassValue docs</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

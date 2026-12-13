@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'The safety case: a prop named `class` can be business data. The package only treats explicit `scoped:*` attributes as scoped CSS intent.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'class' },
                 { k: 'value', v: 'object data' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <NonClassValueClassProp />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a
+                    href="/docs/design-notes"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Design notes</a
+                >
+                and
+                <a
+                    href="/docs/syntax"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Syntax guide</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

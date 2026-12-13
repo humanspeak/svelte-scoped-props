@@ -37,3 +37,8 @@ or wait for the browser.
 The package includes a visual SvelteKit test page at `/tests/scoped-props` and an SSR
 check route at `/tests/scoped-props/ssr-check`. Those routes are intentionally test
 fixtures, not marketing docs.
+
+## See also
+
+- Guides: [Syntax](/docs/syntax), [ClassValue](/docs/class-value), [API Reference](/docs/api-reference), and [Limits](/docs/limits)
+- Live example: [SSR Literal](/examples/ssr-literal) — inspect the server-rendered parent hash before hydration
