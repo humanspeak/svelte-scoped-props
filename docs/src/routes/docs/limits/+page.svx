@@ -99,3 +99,8 @@ unused-CSS pruning for class-based rules: the marker gives every scoped class ru
 local usage, so Svelte never reports those rules as unused. The tradeoff is that
 genuinely dead class CSS in that component will no longer be flagged by `svelte-check`,
 so keep an eye on rules you remove.
+
+## See also
+
+- Guides: [Syntax](/docs/syntax), [Spread forwarding](/docs/spread-forwarding), [ESLint](/docs/eslint), [Design notes](/docs/design-notes), and [API Reference](/docs/api-reference)
+- Live examples: [Compound Selectors](/examples/compound-selector), [Plain Class Boundary](/examples/plain-class-boundary), and [Non-ClassValue Class Prop](/examples/non-class-value-class-prop)

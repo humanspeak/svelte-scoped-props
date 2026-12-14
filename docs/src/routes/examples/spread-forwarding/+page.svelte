@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'The parent scopes the value at the boundary. After that, a middle component can spread the prop to a third child because the scoped class string is already just normal prop data.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'scoped:class' },
                 { k: 'path', v: 'parent → middle → child' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <SpreadForwarding />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a
+                    href="/docs/spread-forwarding"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Spread forwarding guide</a
+                >
+                and
+                <a
+                    href="/docs/limits"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >Limits</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

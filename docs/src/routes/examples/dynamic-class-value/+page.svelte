@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'The stateful case: arrays and object maps can change after hydration, and the runtime helper keeps the parent hash attached to the computed class string.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'scoped:class' },
                 { k: 'value', v: 'ClassValue' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <DynamicClassValue />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a
+                    href="/docs/class-value"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >ClassValue guide</a
+                >
+                and
+                <a
+                    href="/docs/api-reference"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >API Reference</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

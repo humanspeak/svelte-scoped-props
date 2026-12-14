@@ -10,6 +10,7 @@
         formatSheetLabel,
         type ExampleSection
     } from '@humanspeak/docs-kit'
+    import BookOpen from '@lucide/svelte/icons/book-open'
 
     const breadcrumbs = getBreadcrumbContext()
     const seo = getSeoContext()
@@ -38,6 +39,7 @@
                 'The no-blink proof: the server-rendered child root already contains the parent hash for `scoped:class`, so the visual state is correct before client hydration runs.',
             snippet: defaultSection,
             codeSnippet: defaultCode,
+            notes: docLinks,
             barCells: [
                 { k: 'syntax', v: 'scoped:class' },
                 { k: 'phase', v: 'SSR' },
@@ -50,6 +52,27 @@
 
 {#snippet defaultSection()}
     <SsrLiteral />
+{/snippet}
+
+{#snippet docLinks()}
+    <ul>
+        <li>
+            <BookOpen />
+            <span>
+                Read the <a
+                    href="/docs/ssr"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >SSR guide</a
+                >
+                and
+                <a
+                    href="/docs/api-reference"
+                    class="underline decoration-border underline-offset-2 transition-colors hover:text-brand-600"
+                    >API Reference</a
+                >.
+            </span>
+        </li>
+    </ul>
 {/snippet}
 
 {#snippet defaultCode()}

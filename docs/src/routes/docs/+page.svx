@@ -26,7 +26,7 @@ description: "Use explicit scoped: props to pass parent-scoped Svelte classes th
   tagline="Svelte Scoped Props is an experimental preprocessor that lets a parent component intentionally pass one of its scoped CSS classes through a child component prop."
   ctas={[
     { href: '#install', label: 'install ↗', primary: true },
-    { href: '/tests/scoped-props', label: 'test page' }
+    { href: '/examples', label: 'live examples' }
   ]}
   sheet="SHEET 01 / 01"
 />
@@ -114,7 +114,9 @@ package runtime. Literal props do not import the runtime helper.
 
 The class is authored in `Parent.svelte`, but the child can decide where it lands.
 The generated prop contains the parent scope hash, so the parent style can match the
-child's internal element.
+child's internal element. See [Syntax](/docs/syntax) for all directive rules, [SSR](/docs/ssr)
+for server-rendered output, and the [Explicit Literal example](/examples/explicit-literal)
+to inspect the compiled result live.
 
 ## Dynamic values
 
@@ -133,7 +135,8 @@ attributes: strings, arrays, and object maps.
 ```
 
 The preprocessor routes dynamic values through a tiny runtime helper that normalizes
-the value and appends the scope hash.
+the value and appends the scope hash. Read [ClassValue](/docs/class-value) for typing
+and runtime details, or try the [Dynamic ClassValue example](/examples/dynamic-class-value).
 
 ## Prop aliases
 
@@ -144,7 +147,8 @@ The prop name comes after `scoped:`.
 ```
 
 That rewrites to an `internalClass` prop. The child can expose whatever class-like
-prop names make sense for its API.
+prop names make sense for its API. See [Prop aliases](/docs/prop-aliases) and the
+[ClassValue Alias example](/examples/class-value-alias).
 
 ## Spread forwarding
 
@@ -166,6 +170,14 @@ other prop.
 ```
 
 A raw object spread cannot contain `scoped:` syntax, so scope first and spread later.
+See [Spread forwarding](/docs/spread-forwarding) and the
+[Spread Forwarding example](/examples/spread-forwarding).
+
+## Used in production
+
+`@humanspeak/svelte-motion` uses `svelte-scoped-props` in production so callers can pass
+parent-scoped Svelte classes straight onto `motion.*` components without `:global(...)` —
+see [Scoped Motion Classes in Svelte Motion](https://motion.svelte.page/docs/scoped-motion-classes).
 
 ## What this is not
 
@@ -176,4 +188,5 @@ A raw object spread cannot contain `scoped:` syntax, so scope first and spread l
 
 If CI runs `svelte/valid-compile`, add the [ESLint processor](/docs/eslint) so lint
 sees the same transform as your Svelte build. For the full package surface, see the
-[API Reference](/docs/api-reference). For the current caveats, see [Limits](/docs/limits).
+[API Reference](/docs/api-reference). For the motivation behind explicit `scoped:` syntax,
+read the [Design notes](/docs/design-notes), and for current caveats see [Limits](/docs/limits).

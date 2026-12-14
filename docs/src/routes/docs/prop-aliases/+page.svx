@@ -40,3 +40,8 @@ Aliases are useful when a component exposes more than one class-like entry point
 
 The parent chooses which child prop receives the scoped class. The child still chooses
 where that prop is applied.
+
+## See also
+
+- Guides: [Syntax](/docs/syntax), [ClassValue](/docs/class-value), [Spread forwarding](/docs/spread-forwarding), and [API Reference](/docs/api-reference)
+- Live example: [ClassValue Alias](/examples/class-value-alias) — inspect `scoped:internalClass` running live
