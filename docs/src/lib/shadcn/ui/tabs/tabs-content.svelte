@@ -12,18 +12,18 @@
     import { cn, type WithoutChildrenOrChild } from '#lib/shadcn/utils.js'
     import { MotionDiv } from '@humanspeak/svelte-motion'
     import { Tabs as TabsPrimitive, type TabsContentProps as BitsTabsContentProps } from 'bits-ui'
-    import { getContext } from 'svelte'
+    import { getContext, type ComponentProps } from 'svelte'
     import { TABS_CTX, type TabsContext } from './tabs.svelte'
 
     export type TabsContentProps = WithoutChildrenOrChild<BitsTabsContentProps> & {
         /** Override animation for this panel. Inherits from Root when unset. */
         animated?: boolean
         /** Override the content entrance initial state. Default: `{ opacity: 0, y: 8 }` */
-        initial?: Record<string, unknown>
+        initial?: ComponentProps<typeof MotionDiv>['initial']
         /** Override the content entrance animate target. Default: `{ opacity: 1, y: 0 }` */
-        animate?: Record<string, unknown>
+        animate?: ComponentProps<typeof MotionDiv>['animate']
         /** Override the content entrance transition. Default: `{ duration: 0.3, ease: 'easeOut' }` */
-        transition?: Record<string, unknown>
+        transition?: ComponentProps<typeof MotionDiv>['transition']
     }
 
     let {
@@ -44,7 +44,7 @@
 
     const defaultInitial = { opacity: 0, y: 8 }
     const defaultAnimate = { opacity: 1, y: 0 }
-    const defaultTransition = { duration: 0.3, ease: 'easeOut' }
+    const defaultTransition = { duration: 0.3, ease: 'easeOut' } as const
 </script>
 
 {#if isAnimated}

@@ -4,7 +4,7 @@
     import { page } from '$app/state'
     import '@fontsource-variable/inter/index.css'
     import '@fontsource-variable/jetbrains-mono/index.css'
-    import { DocsLayoutV2, PagerV2, type PagerItem } from '@humanspeak/docs-kit'
+    import { DocsLayoutV2, PagerV2, deriveDocsPagerItems } from '@humanspeak/docs-kit'
     import posthog from 'posthog-js'
     import favicon from '#lib/assets/logo.svg'
     import { docsConfig } from '#lib/docs-config.js'
@@ -15,12 +15,7 @@
     const PKG_VERSION = rootPkg.version
     const { children, data } = $props()
 
-    const docPagerItems: PagerItem[] = docsSections
-        .flatMap((section) => section.items)
-        .map((item) => ({
-            href: item.href,
-            label: item.title
-        }))
+    const docPagerItems = deriveDocsPagerItems(docsSections)
 
     // FAQPage JSON-LD is emitted only on the /docs root so the package-level
     // questions live on the highest-authority doc URL.

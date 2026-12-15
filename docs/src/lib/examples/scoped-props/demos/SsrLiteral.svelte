@@ -39,9 +39,8 @@
         const cards = Array.from(document.querySelectorAll('.demo-card, .child-card')).map(
             (element) => {
                 const className = element.getAttribute('class') ?? ''
-                const expectedParentHash = element.classList.contains('parent-owned')
-                    ? 'present'
-                    : 'absent'
+                const expectedParentHash: SsrCard['expectedParentHash'] =
+                    element.classList.contains('parent-owned') ? 'present' : 'absent'
                 const hasParentHash = parentHash ? element.classList.contains(parentHash) : false
 
                 return {
