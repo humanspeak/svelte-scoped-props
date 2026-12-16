@@ -41,9 +41,10 @@
     // `+page.server.ts` (cached for ~1 hour at the edge and in memory).
     // Renderer / hook / tag counts come from library exports directly,
     // so those stay live automatically.
+    const dependencyCount = $derived(String(packageStats.dependencyCount ?? '—'))
     const PKG_NAME = $derived(packageStats.name)
     const PKG_VERSION = $derived(packageStats.version)
-    const TARBALL_KB = $derived(
+    const TARBALL_KIB = $derived(
         packageStats.tarballBytes !== null
             ? Math.round(packageStats.tarballBytes / 102.4) / 10
             : null
@@ -78,11 +79,11 @@
         },
         {
             k: 'tarball',
-            v: TARBALL_KB !== null ? String(TARBALL_KB) : '—',
-            sup: TARBALL_KB !== null ? 'kB' : undefined,
+            v: TARBALL_KIB !== null ? String(TARBALL_KIB) : '—',
+            sup: TARBALL_KIB !== null ? 'KiB' : undefined,
             n: 'packed (npm gz)'
         },
-        { k: 'runtime deps', v: '0', n: 'helper ships with package' },
+        { k: 'runtime deps', v: dependencyCount, n: 'direct npm dependencies' },
         { k: 'licence', v: 'MIT', n: 'on GitHub' }
     ])
 
@@ -278,9 +279,9 @@
                 <div><span class="k">version</span> · <span class="v">{PKG_VERSION}</span></div>
                 <div>
                     <span class="k">tarball</span> ·
-                    <span class="v">{TARBALL_KB !== null ? `${TARBALL_KB} kB gz` : '—'}</span>
+                    <span class="v">{TARBALL_KIB !== null ? `${TARBALL_KIB} KiB gz` : '—'}</span>
                 </div>
-                <div><span class="k">deps</span> · <span class="v">0</span></div>
+                <div><span class="k">deps</span> · <span class="v">{dependencyCount}</span></div>
                 <div><span class="k">licence</span> · <span class="v">MIT</span></div>
                 <hr />
                 <div><span class="k">cases</span> · <span class="v">{CASE_COUNT}</span></div>
@@ -534,7 +535,7 @@
                             Compact map. Project blurb, feature list, type catalogue, doc URLs. Drop
                             into any agent for ground-truth lookup.
                         </p>
-                        <div class="ai-cell-foot">~3 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open documentation index ↗</div>
                     </a>
                     <a
                         class="ai-cell"
@@ -551,7 +552,7 @@
                             Full reference. Syntax, options, edge cases, and examples with code
                             snippets. Optimised for LLM context windows.
                         </p>
-                        <div class="ai-cell-foot">~16 kB · open ↗</div>
+                        <div class="ai-cell-foot">Open full documentation ↗</div>
                     </a>
                     <a
                         class="ai-cell"
@@ -568,7 +569,7 @@
                             Every doc page mirrored as raw markdown. Append <code>.md</code> to any doc
                             URL to fetch the source the chatbot can quote verbatim.
                         </p>
-                        <div class="ai-cell-foot">36 docs · open ↗</div>
+                        <div class="ai-cell-foot">Open Markdown mirror ↗</div>
                     </a>
                 </div>
                 <div class="ai-prompt">
