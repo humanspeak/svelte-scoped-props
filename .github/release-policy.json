@@ -1,6 +1,6 @@
 {
     "manager": "pnpm",
-    "event": "pull_request",
+    "event": "push",
     "manifests": ["package.json"],
     "lockfile": null,
     "readme": "managed"
